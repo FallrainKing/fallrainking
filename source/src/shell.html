@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<title>Matches Factory</title>
+<style>
+/* __LICENSE__ */
+@font-face{font-family:Jersey;src:url(data:font/woff2;base64,__FONT__) format('woff2');font-display:swap}
+*{box-sizing:border-box}
+body{margin:0;background:#141a1f;color:#e6dfd0;font:16px/1.6 system-ui,"PingFang SC","Microsoft YaHei",sans-serif}
+input,textarea,button{font:inherit;color:inherit}button,a{touch-action:manipulation}button{background:none;border:0;padding:0;cursor:pointer}
+button:focus-visible,a:focus-visible{outline:3px solid #d09251;outline-offset:2px}a{color:inherit;text-underline-offset:.18em}
+h1,h2,h3,p{margin:0}button:hover,a:hover{filter:brightness(1.15)}
+#canvas{position:relative;width:min(100%,1010px);margin:0 auto;container-type:inline-size;isolation:isolate;box-shadow:0 0 60px #0006}
+#factory{display:block;width:100%;height:auto;image-rendering:pixelated}
+.layer{position:absolute;overflow:hidden;display:flex;flex-direction:column;justify-content:center;align-items:center}
+.display{font-family:Jersey,"PingFang SC","Microsoft YaHei",sans-serif;line-height:.98;font-weight:400;white-space:nowrap;letter-spacing:.024em}
+#title{left:16.4%;top:.85%;height:5.4%;width:68%;font-size:9cqw;color:#f3dfb8;-webkit-text-stroke:.76cqw #321f23;paint-order:stroke fill;text-shadow:0 .42cqw #783934,0 .76cqw #692d2c,0 1cqw #2b2026;line-height:1.2;padding-bottom:.75cqw}
+#sign{top:13.1%;height:1.62%;width:15%;left:40.75%;font:bold 2.55cqw/1.15 'Songti SC',serif;letter-spacing:.3cqw;color:#edd5b8;transform:rotate(1deg);opacity:.91;white-space:nowrap}
+#about{top:26.83%;height:7.96%;left:30.45%;width:40%;color:#372728;text-align:center}
+.sectionButton{max-width:100%;display:flex;align-items:center;justify-content:center;position:relative;white-space:nowrap}
+.sectionButton:hover{text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:.06em}
+h2{font-size:4.64cqw;max-width:100%;line-height:1}
+#intro{margin-top:.4cqw;font-size:1.86cqw;font-family:ui-monospace,monospace;line-height:1.47;white-space:pre-line;overflow-wrap:anywhere;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden;width:100%}
+#intro:after{content:'';display:inline-block;width:.72cqw;height:1.52cqw;vertical-align:-.05em;background:#643328;animation:blink 1.35s steps(1) infinite}
+#contact{font-size:1.55cqw;font-weight:600;line-height:1.55;display:flex;justify-content:center;gap:1.8cqw;color:#713b32;max-width:100%}
+#contact a{overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
+#news{left:8.95%;width:43.4%;top:49.35%;height:8.75%;color:#e9e9d7;align-items:stretch;justify-content:flex-start}
+#news .sectionButton,#papers .sectionButton{align-self:flex-start}
+#news h2{font-size:4.4cqw}
+.entries{margin-top:.54cqw}
+.line{display:flex;gap:1.45cqw;align-items:baseline;text-align:left;font-size:2.05cqw;line-height:3.54cqw;width:100%}
+.line:hover .trim,.paper:hover strong{text-decoration:underline}
+.date{color:#d2b981;font:1.69cqw ui-monospace,monospace;max-width:35%;flex-shrink:0}
+.trim{display:block;white-space:nowrap;text-overflow:ellipsis;overflow:hidden}
+#projects{left:27.1%;width:45.3%;top:64.37%;height:3.05%;color:#3b2523}
+#projects h2{font-size:5cqw}
+.box{position:absolute;top:69.21%;height:6.88%;width:25%;color:#fff0d8;display:flex;justify-content:center;align-items:flex-end;transition:transform .18s steps(3)}
+.box span{font:bold 1.73cqw/1.5 ui-monospace,monospace;background:#191a1cee;max-width:88%;padding:0 1cqw;border:1px solid #ae9c7d;box-shadow:0 .2cqw #121619}
+.box:hover,.box:focus-visible{transform:translateY(-.6cqw)}
+#papers{top:84.52%;height:11.16%;left:44.8%;width:45.5%;color:#392827;align-items:stretch;justify-content:flex-start}
+#papers h2{font-size:4.56cqw}
+.paper{display:block;font-size:2.27cqw;text-align:left;width:100%;line-height:1.49;border-top:1px solid #61463652;padding:.58cqw 0}
+.paper small{display:block;color:#754338;font:1.76cqw/1.48 ui-monospace,monospace}
+.count{font:1.56cqw ui-monospace,monospace;letter-spacing:0;margin-left:1.2cqw;align-self:center}
+#actions{display:flex;flex-wrap:wrap;align-items:center;gap:18px;margin:0 auto;padding:15px 16px 24px;max-width:1010px;color:#b7c1be;font-size:13px}
+#actions button:first-child{margin-right:auto}#actions button:hover{color:white}
+.fx{pointer-events:none;position:absolute;display:block}
+.leaf{background:#b4894c;clip-path:polygon(0 25%,45% 25%,45% 0,75% 0,75% 25%,100% 25%,100% 75%,65% 75%,65% 100%,25% 100%,25% 70%,0 70%);width:.92%;height:.42%;animation:fall 12s steps(77) infinite}
+.rain{top:23.16%;left:54%;width:5%;height:.35%;border:.19cqw solid #f0f3f8;border-radius:50%;animation:ripple 5s steps(9) infinite}
+.glow{top:17.26%;height:2.3%;left:87.4%;width:5.6%;background:radial-gradient(#ffcb74aa,transparent 69%);animation:light 6s ease-in-out infinite alternate}
+@keyframes light{from{opacity:.12}to{opacity:.92}}
+@keyframes blink{50%{opacity:0}}
+@keyframes fall{0%,79%,100%{opacity:0}6%,70%{opacity:1}29%{transform:translate(460%,1200%) rotate(112deg)}56%{transform:translate(90%,2500%) rotate(230deg)}79%,100%{transform:translate(515%,3500%) rotate(360deg)}}
+@keyframes ripple{0%{opacity:.82;transform:scale(.07)}25%,100%{opacity:0;transform:scale(1.22)}}
+.paused .fx,.paused #intro:after{animation-play-state:paused!important}
+.paused #intro:after{visibility:hidden}
+dialog{color:#2e302e;background:#e2dbca;border:solid 3px #413936;padding:0;width:min(560px,94vw);max-height:86dvh;box-shadow:0 20px 100px #0007}
+dialog::backdrop{background:#0b1319bc}
+dialog header{position:sticky;top:0;display:flex;align-items:center;justify-content:space-between;padding:12px 22px;background:#273c39;color:#fff2d7;z-index:2}
+dialog h2{font:32px/1.16 Jersey,system-ui;overflow-wrap:anywhere}
+dialog header button{font:26px system-ui;padding:2px 8px}
+#details{padding:2px 23px 20px;overflow-wrap:anywhere}article{padding:16px 0;border-bottom:1px solid #59483944}article:last-child{border:none}article h3{font-size:18px}article p{white-space:pre-line;margin:.32em 0}article a{margin-right:16px;font-weight:600;color:#803928}article small{color:#784a34}
+#quick{display:none}
+@media(max-width:680px){#quick{display:flex;flex-wrap:wrap;gap:4px 15px;justify-content:center;padding:10px 6px;background:#243330}#quick button{font:20px Jersey,system-ui;min-height:38px;overflow-wrap:anywhere}#actions{padding:10px 14px}}
+</style>
+<!--EDITORSTYLE-->
+</head>
+<body>
+<div id="layout">
+<div id="view">
+<main id="canvas">
+<img src="data:image/png;base64,__ART__" id="factory" alt="" width="887" height="1774">
+<i class="fx leaf" style="left:4%;top:6.8%;animation-delay:-4s"></i><i class="fx leaf" style="left:91%;top:6.6%;animation-duration:15s;animation-delay:-8s"></i>
+<i class="fx rain"></i><i class="fx rain" style="left:58%;top:23.4%;animation-delay:-2.7s"></i><i class="fx glow"></i>
+<h1 class="layer display" id="title"></h1><div class="layer" id="sign"></div>
+<section class="layer" id="about"></section>
+<section class="layer" id="news"></section>
+<section class="layer" id="projects"></section>
+<div id="boxes"></div>
+<section class="layer" id="papers"></section>
+</main>
+<nav id="quick" aria-label="阅读栏目"></nav>
+<footer id="actions"><button id="all">阅读全部 ↗</button><button id="pause"></button></footer>
+</div>
+<!--EDITOR-->
+</div>
+<dialog id="reader" aria-labelledby="chapter"><header><h2 id="chapter"></h2><button aria-label="关闭" id="close">×</button></header><div id="details"></div></dialog>
+<script id="data" type="application/json">__DATA__</script>
+<script>
+__DISPLAY__
+</script>
+<!--EDITORJS-->
+</body>
+</html>

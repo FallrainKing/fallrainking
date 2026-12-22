@@ -1,0 +1,13 @@
+<button id="exit">返回编辑</button>
+<aside id="panel">
+<header><h2>火柴厂 · 内容编辑</h2><button id="preview">全页预览</button></header>
+<div id="controls"><p>直接修改下方内容，画面会同步更新。点击画面中的栏目标题可阅读完整内容。</p><div id="form"></div>
+<details><summary>草稿与备份</summary>
+<p>本机草稿只在当前浏览器保存。换设备、移动文件或清理缓存前，请先导出 JSON。</p>
+<div class="row"><button id="restore">恢复本机草稿</button><button id="backup">导出 JSON</button><button id="load">导入 JSON</button><input type="file" id="file" accept=".json,application/json" hidden style="display:none"></div>
+<div class="row"><button id="reset">恢复示例</button><button id="undo">撤销替换或删除</button></div>
+</details></div>
+<footer><div class="row"><button id="save">保存草稿</button><button class="primary" id="export">导出主页 index.html</button></div>
+<p>导出的主页可离线打开，不含编辑面板。发布前请替换示例文字。</p>
+<p id="status" role="status"></p></footer>
+</aside>
