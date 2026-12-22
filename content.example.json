@@ -1,75 +1,57 @@
 {
   "title": "MATCHES FACTORY",
-  "sign": "火柴厂",
+  "sign": "",
   "aboutHeading": "ABOUT ME",
-  "intro": "你好，我是 [你的名字]。\n在这里记录我的研究、代码和近况。",
+  "intro": "Hello, I am [your name].\nI work on research and open source software.",
   "email": "",
-  "contactLabel": "联系我",
-  "homeLabel": "个人主页",
+  "contactLabel": "Contact",
+  "homeLabel": "Website",
   "home": "",
   "newsHeading": "LATEST NEWS",
   "news": [
     {
-      "date": "01",
-      "title": "在这里记录新的研究进展",
-      "note": "",
-      "url": ""
-    },
-    {
-      "date": "02",
-      "title": "写下最近发布的开源项目",
-      "note": "",
-      "url": ""
-    },
-    {
-      "date": "03",
-      "title": "分享一条近况",
-      "note": "",
+      "title": "A new project",
+      "date": "2026.01.01",
+      "note": "Write your first update here.",
       "url": ""
     }
   ],
   "projectsHeading": "OPEN SOURCE",
   "projects": [
     {
-      "title": "项目一",
-      "note": "填写项目简介和仓库链接。",
+      "title": "First project",
+      "note": "Describe the project here.",
       "url": ""
     },
     {
-      "title": "项目二",
-      "note": "填写项目简介和仓库链接。",
+      "title": "Second project",
+      "note": "Describe the project here.",
       "url": ""
     },
     {
-      "title": "项目三",
-      "note": "填写项目简介和仓库链接。",
+      "title": "Third project",
+      "note": "Describe the project here.",
       "url": ""
     }
   ],
   "papersHeading": "PUBLICATIONS",
   "papers": [
     {
-      "title": "第一篇论文标题",
-      "venue": "会议或期刊 · 年份",
-      "note": "",
-      "url": "",
-      "code": ""
-    },
-    {
-      "title": "第二篇论文标题",
-      "venue": "会议或期刊 · 年份",
-      "note": "",
+      "title": "Paper title",
+      "venue": "Conference or journal · Year",
+      "note": "Authors and abstract",
       "url": "",
       "code": ""
     }
   ],
   "site": "",
-  "enterLabel": "进入像素火柴厂 ↗",
-  "allLabel": "阅读全部 ↗",
-  "pauseLabel": "暂停动效",
-  "playLabel": "播放动效",
-  "paperLabel": "查看论文 ↗",
-  "codeLabel": "代码 ↗",
-  "projectLabel": "项目仓库 ↗",
-  "newsLabel": "详情 ↗"
+  "enterLabel": "Visit Matches Factory ↗",
+  "allLabel": "Read all ↗",
+  "pauseLabel": "Pause motion",
+  "playLabel": "Resume motion",
+  "paperLabel": "Read paper ↗",
+  "codeLabel": "View code ↗",
+  "projectLabel": "View repository ↗",
+  "newsLabel": "Read more ↗",
+  "papersEmpty": "Publications coming soon."
 }

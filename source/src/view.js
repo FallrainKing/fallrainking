@@ -53,19 +53,19 @@ function fit(){
  const el=$('intro');el.style.fontSize='';
  const area=$('about');
  let size=parseFloat(getComputedStyle(el).fontSize);
- const min=canvas.clientWidth*.015;
+ const min=canvas.clientWidth*.014;
  while(size>min && (area.scrollHeight>area.clientHeight+1||el.scrollHeight>el.clientHeight+1)){
   size-=.25;el.style.fontSize=size+'px'
  }
 }
 function render(){
- document.title=data.title; $('all').textContent=data.allLabel; pause($('canvas').classList.contains('paused'));
+ document.title=data.title+($("panel")?" | Editor":""); $('all').textContent=data.allLabel; pause($('canvas').classList.contains('paused'));
  $('title').textContent=data.title;$('sign').textContent=data.sign;
  $('quick').replaceChildren();
  for(const s of sections){
   const title=data[s+'Heading'];
   const btn=button('',()=>read(s),'sectionButton');
-  btn.append(tag('h2',title,'display'));btn.title='展开阅读';
+  btn.append(tag('h2',title,'display'));btn.title='Read full section';
   const more=s==='about'?0:data[s].length-limits[s];
   if(more>0)btn.append(tag('span','+'+more,'count'));
   $(s).replaceChildren(btn);

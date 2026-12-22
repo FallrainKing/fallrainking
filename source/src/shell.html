@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="zh-CN">
+<html lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
@@ -9,21 +9,22 @@
 /* __LICENSE__ */
 @font-face{font-family:Jersey;src:url(data:font/woff2;base64,__FONT__) format('woff2');font-display:swap}
 *{box-sizing:border-box}
-body{margin:0;background:#141a1f;color:#e6dfd0;font:16px/1.6 system-ui,"PingFang SC","Microsoft YaHei",sans-serif}
+body{margin:0;background:#141a1f;color:#e6dfd0;font:16px/1.6 system-ui,sans-serif}
 input,textarea,button{font:inherit;color:inherit}button,a{touch-action:manipulation}button{background:none;border:0;padding:0;cursor:pointer}
 button:focus-visible,a:focus-visible{outline:3px solid #d09251;outline-offset:2px}a{color:inherit;text-underline-offset:.18em}
 h1,h2,h3,p{margin:0}button:hover,a:hover{filter:brightness(1.15)}
 #canvas{position:relative;width:min(100%,1010px);margin:0 auto;container-type:inline-size;isolation:isolate;box-shadow:0 0 60px #0006}
 #factory{display:block;width:100%;height:auto;image-rendering:pixelated}
 .layer{position:absolute;overflow:hidden;display:flex;flex-direction:column;justify-content:center;align-items:center}
-.display{font-family:Jersey,"PingFang SC","Microsoft YaHei",sans-serif;line-height:.98;font-weight:400;white-space:nowrap;letter-spacing:.024em}
+.display{font-family:Jersey,sans-serif;line-height:.98;font-weight:400;white-space:nowrap;letter-spacing:.024em}
 #title{left:16.4%;top:.85%;height:5.4%;width:68%;font-size:9cqw;color:#f3dfb8;-webkit-text-stroke:.76cqw #321f23;paint-order:stroke fill;text-shadow:0 .42cqw #783934,0 .76cqw #692d2c,0 1cqw #2b2026;line-height:1.2;padding-bottom:.75cqw}
-#sign{top:13.1%;height:1.62%;width:15%;left:40.75%;font:bold 2.55cqw/1.15 'Songti SC',serif;letter-spacing:.3cqw;color:#edd5b8;transform:rotate(1deg);opacity:.91;white-space:nowrap}
+#sign{top:13.1%;height:1.62%;width:15%;left:40.75%;font:bold 2.55cqw/1.15 Georgia,serif;letter-spacing:.3cqw;color:#edd5b8;transform:rotate(1deg);opacity:.91;white-space:nowrap}
 #about{top:26.83%;height:7.96%;left:30.45%;width:40%;color:#372728;text-align:center}
 .sectionButton{max-width:100%;display:flex;align-items:center;justify-content:center;position:relative;white-space:nowrap}
 .sectionButton:hover{text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:.06em}
 h2{font-size:4.64cqw;max-width:100%;line-height:1}
-#intro{margin-top:.4cqw;font-size:1.76cqw;font-family:ui-monospace,monospace;line-height:1.47;white-space:pre-line;overflow-wrap:anywhere;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden;width:100%}
+#about>*{flex-shrink:0}
+#intro{margin-top:.4cqw;font-size:1.76cqw;font-family:ui-monospace,monospace;line-height:1.38;white-space:pre-line;overflow-wrap:anywhere;display:-webkit-box;-webkit-line-clamp:4;-webkit-box-orient:vertical;overflow:hidden;width:100%}
 #intro:after{content:'';display:inline-block;width:.72cqw;height:1.52cqw;vertical-align:-.05em;background:#643328;animation:blink 1.35s steps(1) infinite}
 #contact{font-size:1.55cqw;font-weight:600;line-height:1.55;display:flex;justify-content:center;gap:1.8cqw;color:#713b32;max-width:100%}
 #contact a{overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
@@ -84,12 +85,12 @@ dialog header button{font:26px system-ui;padding:2px 8px}
 <div id="boxes"></div>
 <section class="layer" id="papers"></section>
 </main>
-<nav id="quick" aria-label="阅读栏目"></nav>
-<footer id="actions"><button id="all">阅读全部 ↗</button><button id="pause"></button></footer>
+<nav id="quick" aria-label="Sections"></nav>
+<footer id="actions"><button id="all">Read all ↗</button><button id="pause"></button></footer>
 </div>
 <!--EDITOR-->
 </div>
-<dialog id="reader" aria-labelledby="chapter"><header><h2 id="chapter"></h2><button aria-label="关闭" id="close">×</button></header><div id="details"></div></dialog>
+<dialog id="reader" aria-labelledby="chapter"><header><h2 id="chapter"></h2><button aria-label="Close" id="close">×</button></header><div id="details"></div></dialog>
 <script id="data" type="application/json">__DATA__</script>
 <script>
 __DISPLAY__

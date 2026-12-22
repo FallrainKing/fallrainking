@@ -27,3 +27,13 @@ body.preview #panel{display:none}
 body.preview #layout{display:block}
 body.preview #exit{display:block;position:fixed;right:12px;top:10px;z-index:3;color:#fef5de;background:#253d39e8;padding:6px 13px;border:1px solid #efefe750;font-size:14px;border-radius:5px}
 @media(max-width:860px){#layout{display:block}#panel{height:auto}#controls{overflow:visible}#panel footer{position:sticky;bottom:0}#panel header{position:sticky;top:0;z-index:1}#panel .field input,#panel textarea{font-size:16px}}
+#panel [hidden]{display:none}
+#panel #projectSave{flex:1;font-weight:600}
+#panel footer .row{margin:8px 0}
+#panel #status:empty{display:none}
+#panel #status{overflow-wrap:anywhere}
+#panel header{flex-wrap:wrap}
+#panel summary{font-weight:600}
+#panel #controls>p{margin:4px 0 8px}
+#panel:has(#projectSave:disabled) #projectSave{cursor:default}
+@media(max-width:860px){#panel footer{position:static}#panel{min-height:0}}

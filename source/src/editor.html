@@ -1,13 +1,35 @@
-<button id="exit">返回编辑</button>
-<aside id="panel">
-<header><h2>火柴厂 · 内容编辑</h2><button id="preview">全页预览</button></header>
-<div id="controls"><p>直接修改下方内容，画面会同步更新。点击画面中的栏目标题可阅读完整内容。</p><div id="form"></div>
-<details><summary>草稿与备份</summary>
-<p>本机草稿只在当前浏览器保存。换设备、移动文件或清理缓存前，请先导出 JSON。</p>
-<div class="row"><button id="restore">恢复本机草稿</button><button id="backup">导出 JSON</button><button id="load">导入 JSON</button><input type="file" id="file" accept=".json,application/json" hidden style="display:none"></div>
-<div class="row"><button id="reset">恢复项目初版</button><button id="undo">撤销替换或删除</button></div>
-</details></div>
-<footer><div class="row"><button id="save">保存草稿</button><button class="primary" id="export">导出主页 index.html</button></div>
-<p>导出的主页可离线打开，不含编辑面板。GitHub 入口可在上方单独导出。</p>
-<p id="status" role="status"></p></footer>
+<button id="exit">Back to editor</button>
+<aside id="panel" aria-label="Content editor">
+  <header><h2>Factory editor</h2><button id="preview">Preview</button></header>
+  <div id="controls">
+    <p>Edit the scenes below. Select a heading in the preview to read the full section.</p>
+    <div id="form"></div>
+    <details>
+      <summary>Drafts and backups</summary>
+      <p>Drafts stay in this browser. Export JSON to move your work or keep a backup.</p>
+      <div class="row">
+        <button id="restore">Load draft</button>
+        <button id="backup">Export JSON</button>
+        <button id="load">Import JSON</button>
+        <input type="file" id="file" accept=".json,application/json" hidden>
+      </div>
+      <div class="row">
+        <button id="reset">Restore project data</button>
+        <button id="undo">Undo import or deletion</button>
+        <button id="legacy" hidden>Download previous draft</button>
+      </div>
+    </details>
+  </div>
+  <footer>
+    <div class="row">
+      <button id="projectSave" class="primary">Save to Project</button>
+      <button id="save">Save draft</button>
+    </div>
+    <p id="folderHelp">Choose the project folder to update the website, editor, GitHub profile, banner, and content file.</p>
+    <div class="row">
+      <button id="export">Download index.html</button>
+      <button id="switchFolder" hidden>Disconnect</button>
+    </div>
+    <p id="status" role="status" aria-live="polite"></p>
+  </footer>
 </aside>

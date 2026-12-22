@@ -13,7 +13,7 @@ const base=read('src/shell.html')
   .replace('__DISPLAY__',()=>read('src/view.js'));
 const pub=base.replace(/<!--EDITOR\w*-->/g,'');
 const jsString=value=>JSON.stringify(value).replace(/</g,'\\u003c');
-const script=read('src/profile.js')+'\n'+read('src/edit.js')
+const script=read('src/profile.js')+'\n'+(read('src/edit.js')+'\n'+read('src/project.js'))
   .replace('__TEMPLATE__',()=>jsString(pub))
   .replace('__SVG_FONT__',()=>jsString(font))
   .replace('__SVG_LICENSE__',()=>jsString(license));

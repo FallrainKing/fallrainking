@@ -1,61 +1,49 @@
 {
   "title": "MATCHES FACTORY",
-  "sign": "火柴厂",
+  "sign": "",
   "aboutHeading": "ABOUT ME",
-  "intro": "你好，我是 FallrainKing。\n山东大学与北京中关村学院联合培养博士生。\n我做科研工具，也给自行车写代码。",
-  "email": "",
-  "contactLabel": "联系我",
+  "intro": "I am Fallrain King, a PhD student jointly affiliated with Shandong University and the Beijing Zhongguancun Academy.",
+  "email": "fallrainking@gmail.com",
+  "contactLabel": "Contact",
   "homeLabel": "GitHub ↗",
   "home": "https://github.com/FallrainKing",
   "newsHeading": "LATEST NEWS",
   "news": [
     {
       "date": "2026.12.22",
-      "title": "像素火柴厂开门了",
-      "note": "我把个人主页画成一座北方老火柴厂。办公室里有一台打字机，车间里有一块黑板，传送带上的每盒火柴都装着一个项目。",
+      "title": "Matches AI has opened up",
+      "note": "I have made a new profile with the pixel style",
       "url": "https://github.com/FallrainKing/fallrainking"
-    },
-    {
-      "date": "2026.12.10",
-      "title": "用 SeatFlow 比较并发订座方案",
-      "note": "同一个座位被同时选中时，谁能订到？我用 SQLite、互斥锁、原子操作和分片位图分别做了实验，把分配过程画在实时座位图上。",
-      "url": "https://github.com/FallrainKing/Seatflow"
-    },
-    {
-      "date": "2026.12.08",
-      "title": "Firework 更新了配置界面",
-      "note": "这一轮 Alpha 更新集中在配置界面和稳定性，桌面版仍在邀请测试中。",
-      "url": "https://github.com/FallrainKing/Firework"
     }
   ],
   "projectsHeading": "OPEN SOURCE",
   "projects": [
     {
       "title": "Firework",
-      "note": "把论文库、PDF 阅读器和智能体对话放在同一个工作台里。读到一半提出的问题，可以带着原文继续讨论。",
+      "note": "Firework brings a paper library, a PDF reader, and AI agents into one workspace. Ask questions as you read and keep the discussion alongside the paper.",
       "url": "https://github.com/FallrainKing/Firework"
     },
     {
       "title": "ElasticGPU",
-      "note": "管理 Linux 服务器上的 NVIDIA GPU。空闲时运行 PyTorch 训练任务，显存吃紧或其他应用需要资源时主动让出。",
+      "note": "ElasticGPU manages NVIDIA GPUs on Linux servers. It runs PyTorch training jobs on idle GPUs and frees resources when other applications need them.",
       "url": "https://github.com/FallrainKing/ElasticGPU"
     },
     {
       "title": "Jiaweiqi",
-      "note": "一台用 C 编写的智能自行车码表。",
+      "note": "A smart bike computer written in C.",
       "url": "https://github.com/FallrainKing/jiaweiqi-smart-bike-computer"
     }
   ],
   "papersHeading": "PUBLICATIONS",
   "papers": [],
   "site": "",
-  "enterLabel": "进入像素火柴厂 ↗",
-  "allLabel": "阅读全部 ↗",
-  "pauseLabel": "暂停动效",
-  "playLabel": "播放动效",
-  "paperLabel": "查看论文 ↗",
-  "codeLabel": "代码 ↗",
-  "projectLabel": "项目仓库 ↗",
-  "newsLabel": "详情 ↗",
-  "papersEmpty": "论文目录整理中"
+  "enterLabel": "Visit Matches Factory ↗",
+  "allLabel": "Read all ↗",
+  "pauseLabel": "Pause motion",
+  "playLabel": "Resume motion",
+  "paperLabel": "Read paper ↗",
+  "codeLabel": "View code ↗",
+  "projectLabel": "View repository ↗",
+  "newsLabel": "Read more ↗",
+  "papersEmpty": "Paper is coming"
 }

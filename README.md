@@ -2,30 +2,26 @@
 
 ## ABOUT ME
 
-你好，我是 FallrainKing。<br>
-山东大学与北京中关村学院联合培养博士生。<br>
-我做科研工具，也给自行车写代码。
+I am Fallrain King, a PhD student jointly affiliated with Shandong University and the Beijing Zhongguancun Academy.
 
 ## LATEST NEWS
 
-- `2026.12.22` [像素火柴厂开门了](<https://github.com/FallrainKing/fallrainking>)
-- `2026.12.10` [用 SeatFlow 比较并发订座方案](<https://github.com/FallrainKing/Seatflow>)
-- `2026.12.08` [Firework 更新了配置界面](<https://github.com/FallrainKing/Firework>)
+- `2026.12.22` [Matches AI has opened up](<https://github.com/FallrainKing/fallrainking>)
 
 ## OPEN SOURCE
 
 **[Firework](<https://github.com/FallrainKing/Firework>)**
 
-把论文库、PDF 阅读器和智能体对话放在同一个工作台里。读到一半提出的问题，可以带着原文继续讨论。
+Firework brings a paper library, a PDF reader, and AI agents into one workspace. Ask questions as you read and keep the discussion alongside the paper.
 
 **[ElasticGPU](<https://github.com/FallrainKing/ElasticGPU>)**
 
-管理 Linux 服务器上的 NVIDIA GPU。空闲时运行 PyTorch 训练任务，显存吃紧或其他应用需要资源时主动让出。
+ElasticGPU manages NVIDIA GPUs on Linux servers. It runs PyTorch training jobs on idle GPUs and frees resources when other applications need them.
 
 **[Jiaweiqi](<https://github.com/FallrainKing/jiaweiqi-smart-bike-computer>)**
 
-一台用 C 编写的智能自行车码表。
+A smart bike computer written in C.
 
 ## PUBLICATIONS
 
-论文目录整理中
+Paper is coming
