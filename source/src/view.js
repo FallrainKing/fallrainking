@@ -38,7 +38,7 @@ function read(section,idx){
    link(a,s==='papers'?data.paperLabel:s==='projects'?data.projectLabel:data.newsLabel,r.url);
    link(a,data.codeLabel,r.code);
   })
-  if(!rows.length)wrap.append(tag('p','—'));
+  if(!rows.length)wrap.append(tag('p',s==='papers'?data.papersEmpty:'—'));
  }
  $('reader').showModal();$('reader').scrollTop=0;
 }
@@ -85,6 +85,7 @@ function render(){
   b.append(tag('span',item.title,'trim'));$('boxes').append(b);
  });
  const rows=tag('div','','entries');$('papers').append(rows);
+ if(!data.papers.length)rows.append(tag('p',data.papersEmpty,'emptyArchive'));
  data.papers.slice(0,2).forEach((item,i)=>{
   const b=button('',()=>read('papers',i),'paper');
   b.append(tag('strong',item.title,'trim'),tag('small',item.venue,'trim'));b.title=item.title;rows.append(b);

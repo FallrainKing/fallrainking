@@ -1,8 +1,29 @@
-const fs=require('fs'),read=p=>fs.readFileSync(__dirname+'/'+p,'utf8'),b64=p=>fs.readFileSync(__dirname+'/'+p).toString('base64');
-const out='../',font='font/';
-const base=read('src/shell.html').replace('__LICENSE__',read(font+'LICENSE')).replace('__FONT__',b64(font+'jersey-10-latin-400-normal.woff2')).replace('__DISPLAY__',()=>read('src/view.js'));
+const fs = require('node:fs');
+const path = require('node:path');
+const {profileMarkdown,profileBanner} = require('./src/profile.js');
+const read = (name,encoding='utf8') => fs.readFileSync(path.join(__dirname,name),encoding);
+const write = (name,value) => fs.writeFileSync(path.join(__dirname,'..',name),value);
+const content=JSON.parse(read('src/content.json'));
+const art=read('../factory.png','base64');
+const license=read('font/LICENSE');
+const font=read('font/jersey-10-latin-400-normal.woff2','base64');
+const base=read('src/shell.html')
+  .replace('__LICENSE__',()=>license)
+  .replace('__FONT__',()=>font)
+  .replace('__DISPLAY__',()=>read('src/view.js'));
 const pub=base.replace(/<!--EDITOR\w*-->/g,'');
-const script=read('src/edit.js').replace('__TEMPLATE__',()=>JSON.stringify(pub).replace(/</g,'\\u003c'));
-const editor=base.replace('<!--EDITORSTYLE-->','<style>'+read('src/editor.css')+'</style>').replace('<!--EDITOR-->',read('src/editor.html')).replace('<!--EDITORJS-->',()=>'<script>'+script+'</script>');
-const write=(name,html)=>fs.writeFileSync(__dirname+'/'+out+name,html.replace('__ART__',()=>b64(out+'factory.png')).replace('__DATA__',()=>read('src/content.json')));
-write('index.html',pub);write('editor.html',editor);
+const jsString=value=>JSON.stringify(value).replace(/</g,'\\u003c');
+const script=read('src/profile.js')+'\n'+read('src/edit.js')
+  .replace('__TEMPLATE__',()=>jsString(pub))
+  .replace('__SVG_FONT__',()=>jsString(font))
+  .replace('__SVG_LICENSE__',()=>jsString(license));
+const editor=base.replace('<!--EDITORSTYLE-->',()=>'<style>'+read('src/editor.css')+'</style>')
+  .replace('<!--EDITOR-->',()=>read('src/editor.html'))
+  .replace('<!--EDITORJS-->',()=>'<script>'+script+'</script>');
+function page(html){
+  return html.replace('__ART__',()=>art).replace('__DATA__',()=>jsString(content));
+}
+write('index.html',page(pub));
+write('editor.html',page(editor));
+write('README.md',profileMarkdown(content));
+write('factory-banner.svg',profileBanner(content,art,font,license));

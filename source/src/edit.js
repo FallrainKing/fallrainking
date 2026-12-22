@@ -37,6 +37,7 @@ function populate(keep=0){
   };
   if(!i){field(d,data,'title','天空主标题');field(d,data,'sign');return}
   field(d,data,k+'Heading');
+  if(k==='papers')field(d,data,'papersEmpty','暂无论文时显示的文字');
   if(k==='about'){
    d.append(tag('small','纸上优先显示前三行，点击栏目标题阅读全文。'));
    for(const p of ['intro','email','contactLabel','home','homeLabel'])field(d,data,p);
@@ -70,9 +71,9 @@ function populate(keep=0){
  for(const [k,label] of Object.entries({allLabel:'阅读全文',pauseLabel:'暂停',playLabel:'播放',paperLabel:'论文网址',codeLabel:'代码网址',projectLabel:'项目网址',newsLabel:'新闻网址'}))field(other,data,k,label);
  f.append(other);
  const profileTab=tag('details');profileTab.append(tag('summary','GitHub 个人资料页入口'));
- profileTab.append(tag('small','可选。先把 index.html 发布到 GitHub Pages，再填写网址，导出含入口链接和内容摘要的 Markdown。'));
+ profileTab.append(tag('small','README 可独立展示。网址选填，启用 Pages 后再填。改动厂名后请同时导出横幅，两份文件放在仓库根目录。'));
  field(profileTab,data,'site','发布后的完整网址');profileTab.querySelector('input').id='site-url';
- field(profileTab,data,'enterLabel','入口文字');profileTab.append(button('导出 README.md',profile));
+ field(profileTab,data,'enterLabel','入口文字');profileTab.append(button('导出 README.md',profile),button('导出横幅 SVG',banner));
  f.append(profileTab)
 }
 function normalize(raw){
@@ -105,7 +106,7 @@ $('file').onchange=async e=>{
  try{replace(JSON.parse(await file.text()),'已导入，请保存草稿')}catch{report('文件格式不对，请选择本编辑器导出的 JSON。')}
  e.target.value=''
 };
-$('reset').onclick=()=>replace(initial,'已载入示例，可以撤销替换');
+$('reset').onclick=()=>replace(initial,'已载入项目初版，可以撤销替换');
 $('undo').onclick=()=>last?replace(last,'已撤销上次替换或删除'):report('暂无可撤销的替换');
 $('export').onclick=()=>{
  const invalid=$('form').querySelector(':invalid');
@@ -122,25 +123,12 @@ data=structuredClone(initial);
 try{const stored=localStorage.getItem(key);if(stored){data=normalize(JSON.parse(stored));report('已自动载入上次保存的草稿')}}catch{report('本机草稿不可用，请用 JSON 备份')}
 populate();render()
 
-function md(value){
- return String(value||'').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/[\\`*_{}[\]()#+!|~]/g,'\\$&').replace(/\n/g,'  \n')
-}
 function profile(){
- const url=safe(data.site);
- if(!url){$('site-url').closest('details').open=true;$('site-url').focus();report('请先填写已发布的 GitHub Pages 网址。');return}
- const anchor=(s,u)=>safe(u)?'['+md(s)+'](<'+safe(u)+'>)':md(s);
- const lines=['# '+md(data.title),'',anchor(data.enterLabel||data.title,url),'','## '+md(data.aboutHeading),'',md(data.intro),''];
- if(safe(data.home))lines.push(anchor(data.homeLabel||data.home,data.home),'');
- for(const k of sections.slice(1)){
-  if(!data[k].length)continue;
-  lines.push('## '+md(data[k+'Heading']),'');
-  for(const item of data[k]){
-   const link=anchor(item.title,item.url);
-   lines.push('- '+(item.date?md(item.date)+' · ':'')+link+(item.venue?' · '+md(item.venue):'')+(safe(item.code)?' · '+anchor(data.codeLabel,item.code):''));
-  }
-  lines.push('');
- }
- download(lines.join('\n'),'README.md','text/markdown');
- report('已导出 GitHub 个人资料页入口。')
+ download(profileMarkdown(data),'README.md','text/markdown');
+ report('已生成个人资料页，记得保留同目录的 factory-banner.svg')
 }
-
+function banner(){
+ const svg=profileBanner(data,$('factory').src.split(',')[1],__SVG_FONT__,__SVG_LICENSE__);
+ download(svg,'factory-banner.svg','image/svg+xml');
+ report('已生成 GitHub 动态横幅')
+}

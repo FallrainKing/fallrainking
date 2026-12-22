@@ -2,67 +2,52 @@
   "title": "MATCHES FACTORY",
   "sign": "火柴厂",
   "aboutHeading": "ABOUT ME",
-  "intro": "你好，我是 [你的名字]。\n在这里记录我的研究、代码和近况。",
+  "intro": "你好，我是 FallrainKing。\n山东大学与北京中关村学院联合培养博士生。\n我做科研工具，也给自行车写代码。",
   "email": "",
   "contactLabel": "联系我",
-  "homeLabel": "个人主页",
-  "home": "",
+  "homeLabel": "GitHub ↗",
+  "home": "https://github.com/FallrainKing",
   "newsHeading": "LATEST NEWS",
   "news": [
     {
-      "date": "01",
-      "title": "在这里记录新的研究进展",
-      "note": "",
-      "url": ""
+      "date": "2026.12.22",
+      "title": "像素火柴厂开门了",
+      "note": "我把个人主页画成一座北方老火柴厂。办公室里有一台打字机，车间里有一块黑板，传送带上的每盒火柴都装着一个项目。",
+      "url": "https://github.com/FallrainKing/fallrainking"
     },
     {
-      "date": "02",
-      "title": "写下最近发布的开源项目",
-      "note": "",
-      "url": ""
+      "date": "2026.12.10",
+      "title": "用 SeatFlow 比较并发订座方案",
+      "note": "同一个座位被同时选中时，谁能订到？我用 SQLite、互斥锁、原子操作和分片位图分别做了实验，把分配过程画在实时座位图上。",
+      "url": "https://github.com/FallrainKing/Seatflow"
     },
     {
-      "date": "03",
-      "title": "分享一条近况",
-      "note": "",
-      "url": ""
+      "date": "2026.12.08",
+      "title": "Firework 更新了配置界面",
+      "note": "这一轮 Alpha 更新集中在配置界面和稳定性，桌面版仍在邀请测试中。",
+      "url": "https://github.com/FallrainKing/Firework"
     }
   ],
   "projectsHeading": "OPEN SOURCE",
   "projects": [
     {
-      "title": "项目一",
-      "note": "填写项目简介和仓库链接。",
-      "url": ""
+      "title": "Firework",
+      "note": "把论文库、PDF 阅读器和智能体对话放在同一个工作台里。读到一半提出的问题，可以带着原文继续讨论。",
+      "url": "https://github.com/FallrainKing/Firework"
     },
     {
-      "title": "项目二",
-      "note": "填写项目简介和仓库链接。",
-      "url": ""
+      "title": "ElasticGPU",
+      "note": "管理 Linux 服务器上的 NVIDIA GPU。空闲时运行 PyTorch 训练任务，显存吃紧或其他应用需要资源时主动让出。",
+      "url": "https://github.com/FallrainKing/ElasticGPU"
     },
     {
-      "title": "项目三",
-      "note": "填写项目简介和仓库链接。",
-      "url": ""
+      "title": "Jiaweiqi",
+      "note": "一台用 C 编写的智能自行车码表。",
+      "url": "https://github.com/FallrainKing/jiaweiqi-smart-bike-computer"
     }
   ],
   "papersHeading": "PUBLICATIONS",
-  "papers": [
-    {
-      "title": "第一篇论文标题",
-      "venue": "会议或期刊 · 年份",
-      "note": "",
-      "url": "",
-      "code": ""
-    },
-    {
-      "title": "第二篇论文标题",
-      "venue": "会议或期刊 · 年份",
-      "note": "",
-      "url": "",
-      "code": ""
-    }
-  ],
+  "papers": [],
   "site": "",
   "enterLabel": "进入像素火柴厂 ↗",
   "allLabel": "阅读全部 ↗",
@@ -71,5 +56,6 @@
   "paperLabel": "查看论文 ↗",
   "codeLabel": "代码 ↗",
   "projectLabel": "项目仓库 ↗",
-  "newsLabel": "详情 ↗"
+  "newsLabel": "详情 ↗",
+  "papersEmpty": "论文目录整理中"
 }
