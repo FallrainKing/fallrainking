@@ -81,11 +81,11 @@ function populate(keep=0){
  for(const [k,label] of Object.entries({allLabel:'Read all',pauseLabel:'Pause',playLabel:'Resume',paperLabel:'Paper link',codeLabel:'Code link',projectLabel:'Project link',newsLabel:'News link'}))field(other,data,k,label);
  f.append(other);
  const profileTab=tag('details');profileTab.append(tag('summary','GitHub profile'));
- profileTab.append(tag('small','A published site URL is optional. Keep README.md and factory-banner.svg together in the repository root.'));
+ profileTab.append(tag('small','The image and top link open this site. Keep README.md and factory-profile.svg together in the repository root.'));
  field(profileTab,data,'site','Published website URL');profileTab.querySelector('input').id='site-url';
  field(profileTab,data,'enterLabel','Website link text');
  const downloads=tag('div','','row');
- downloads.append(button('Download README.md',profile),button('Download banner SVG',banner));
+ downloads.append(button('Preview GitHub profile',previewProfile),button('Download README.md',profile),button('Download profile SVG',banner));
  profileTab.append(downloads);f.append(profileTab)
 }
 function normalize(raw){
@@ -155,10 +155,33 @@ populate();render();
 function profile(){
  if(!valid())return;
  download(profileMarkdown(data),'README.md','text/markdown');
- report('README downloaded. Keep factory-banner.svg in the same folder.')
+ report('README downloaded. Keep factory-profile.svg in the same folder.')
 }
 function banner(){
  if(!valid())return;
- download(profileBanner(data,imageData,svgFont,svgLicense),'factory-banner.svg','image/svg+xml');
- report('Banner downloaded.')
+ download(profileBanner(data,imageData,svgFont,svgLicense),'factory-profile.svg','image/svg+xml');
+ report('Full profile SVG downloaded.')
 }
+
+function previewProfile(){
+ if(!valid())return;
+ const body=$('profileBody');
+ body.replaceChildren();
+ link(body,data.enterLabel||data.title,data.site);
+ const image=tag('img');
+ image.alt=data.title;
+ image.src=URL.createObjectURL(new Blob([profileBanner(data,imageData,svgFont,svgLicense)],{type:'image/svg+xml'}));
+ const dest=safe(data.site);
+ if(dest){
+  const anchor=tag('a');
+  anchor.href=dest;anchor.target='_blank';anchor.rel='noopener noreferrer';
+  anchor.append(image);body.append(anchor)
+ }else body.append(image);
+ const projects=tag('nav');
+ for(const item of data.projects)link(projects,item.title,item.url);
+ body.append(projects,tag('p','The README also includes a collapsible text version. Website links open the last published version.'));
+ const dialog=$('profilePreview');
+ dialog.onclose=()=>{URL.revokeObjectURL(image.src);body.replaceChildren()};
+ dialog.showModal();dialog.scrollTop=0
+}
+$('closeProfile').onclick=()=>$('profilePreview').close();

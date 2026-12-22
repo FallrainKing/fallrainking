@@ -26,4 +26,4 @@ function page(html){
 write('index.html',page(pub));
 write('editor.html',page(editor));
 write('README.md',profileMarkdown(content));
-write('factory-banner.svg',profileBanner(content,art,font,license));
+write('factory-profile.svg',profileBanner(content,art,font,license));

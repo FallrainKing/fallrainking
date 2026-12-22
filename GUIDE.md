@@ -16,7 +16,7 @@ A project save updates the following files when their contents change.
 | `index.html` | Standalone website |
 | `editor.html` | Editor with the same saved content |
 | `README.md` | GitHub profile |
-| `factory-banner.svg` | Animated profile banner |
+| `factory-profile.svg` | Animated five-scene profile |
 
 Saving runs locally. It does not commit or push anything to GitHub. The website and editor contain the full profile data, including any contact details you enter. Use only information you intend to share.
 
@@ -30,9 +30,15 @@ The typewriter shows a short biography. The board shows the first three news ite
 
 When direct saving is unavailable, download the website, profile README, and SVG individually. To rebuild the whole project from a JSON export, place the file at `source/src/content.json` and run `node source/build.cjs` from the project root. Back up manual changes first. This command regenerates the website, editor, README, and SVG.
 
+## Preview both versions
+
+**Preview** shows the interactive site. **GitHub profile → Preview GitHub profile** shows the full SVG and project links. The GitHub image links to the interactive site as a single unit. The three matchboxes have separate controls on the website. The README also has direct project links and an expandable text version.
+
+Use **Save to Project** to regenerate both versions together. If you download files individually, export the SVG again whenever you change visible content, including the biography, news, projects, or publications.
+
 ## Publish
 
-Keep `README.md` and `factory-banner.svg` together in your profile repository. The interactive website runs from `index.html`. Once the site is hosted, add its address in **GitHub profile** and save again to link it from your README.
+Keep `README.md` and `factory-profile.svg` together in your profile repository. The interactive website runs from `index.html`. The Pages site at https://fallrainking.github.io/fallrainking/ publishes from the root of main. Push the saved project files together. The site rebuilds automatically after a push. If the site moves, update the address in **GitHub profile**.
 
 [GitHub profile instructions](https://docs.github.com/en/account-and-profile/how-tos/profile-customization/managing-your-profile-readme) · [GitHub Pages publishing settings](https://docs.github.com/en/pages/getting-started-with-github-pages/configuring-a-publishing-source-for-your-github-pages-site)
 

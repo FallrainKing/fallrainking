@@ -4,7 +4,7 @@ exclude:
   - source
   - editor.html
   - factory.png
-  - factory-banner.svg
+  - factory-profile.svg
   - content.example.json
   - README.md
   - GUIDE.md

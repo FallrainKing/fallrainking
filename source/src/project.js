@@ -15,7 +15,7 @@ function projectOutputs(d){
  return {
   'index.html':publicPage(d),
   'README.md':profileMarkdown(d),
-  'factory-banner.svg':profileBanner(d,imageData,svgFont,svgLicense),
+  'factory-profile.svg':profileBanner(d,imageData,svgFont,svgLicense),
   [contentFile]:JSON.stringify(d,null,2)+'\n'
  }
 }
@@ -43,7 +43,7 @@ function editorWithContent(text,before,after){
 async function writeProject(root,previous,next){
  const expected=projectOutputs(previous),updated=projectOutputs(next),pending=[];
  // Check every file before changing any of them, including files with no expected edits.
- for(const path of [contentFile,'editor.html','index.html','README.md','factory-banner.svg']){
+ for(const path of [contentFile,'editor.html','index.html','README.md','factory-profile.svg']){
   const file=await existingFile(root,path);
   const original=await readText(file);
   if(path==='editor.html'){

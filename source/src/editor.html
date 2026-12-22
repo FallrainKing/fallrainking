@@ -25,7 +25,7 @@
       <button id="projectSave" class="primary">Save to Project</button>
       <button id="save">Save draft</button>
     </div>
-    <p id="folderHelp">Choose the project folder to update the website, editor, GitHub profile, banner, and content file.</p>
+    <p id="folderHelp">Choose the project folder to update the website, editor, GitHub README, full SVG, and content file.</p>
     <div class="row">
       <button id="export">Download index.html</button>
       <button id="switchFolder" hidden>Disconnect</button>
@@ -33,3 +33,7 @@
     <p id="status" role="status" aria-live="polite"></p>
   </footer>
 </aside>
+<dialog id="profilePreview" aria-labelledby="profileTitle">
+  <header><h2 id="profileTitle">GitHub preview</h2><button type="button" id="closeProfile" aria-label="Close preview">×</button></header>
+  <div id="profileBody"></div>
+</dialog>

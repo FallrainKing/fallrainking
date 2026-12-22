@@ -37,3 +37,9 @@ body.preview #exit{display:block;position:fixed;right:12px;top:10px;z-index:3;co
 #panel #controls>p{margin:4px 0 8px}
 #panel:has(#projectSave:disabled) #projectSave{cursor:default}
 @media(max-width:860px){#panel footer{position:static}#panel{min-height:0}}
+#profilePreview{width:min(930px,96vw);background:#fff;color:#1f2328}
+#profileBody{padding:clamp(10px,3vw,20px);overflow-wrap:anywhere}
+#profileBody a{color:#0969da}
+#profileBody img{display:block;width:100%;height:auto;margin:14px 0}
+#profileBody nav{display:flex;gap:10px 20px;flex-wrap:wrap}
+#profileBody p{font-size:13px;color:#586674;margin:12px 0}
