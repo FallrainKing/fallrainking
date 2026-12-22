@@ -1,0 +1,13 @@
+# The standalone website embeds its own artwork and font.
+# Keep project tools and profile-only files out of the Pages deployment.
+exclude:
+  - source
+  - editor.html
+  - factory.png
+  - factory-banner.svg
+  - content.example.json
+  - README.md
+  - GUIDE.md
+  - test
+  - node_modules
+  - vendor
